@@ -177,6 +177,13 @@ td.big{font-family:Sora;font-weight:700;text-align:right}
 .tm ul{list-style:none;margin:22px 0 26px;display:flex;flex-direction:column;gap:10px}
 .tm li{display:flex;gap:10px;font-size:15px;color:rgba(255,255,255,.85)}
 .tm li::before{content:"";flex:none;width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--blue2);box-shadow:0 0 10px var(--blue2)}
+.tm .fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tm input{all:unset;box-sizing:border-box;width:100%;padding:13px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font-size:14px;color:#fff}
+.tm input::placeholder{color:rgba(255,255,255,.45)}
+.tm input:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(79,139,255,.25)}
+.tm .fg .cta{padding:13px 20px;font-size:15px}
+.tm form{margin-bottom:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
+@media (max-width:600px){.tm .fg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -521,6 +528,20 @@ td.big{font-family:Sora;font-weight:700;text-align:right}
     <li>Lofty CRM, IDX site, SkySlope, the AXEN portal and app</li>
     <li>$0 to sign — nothing charged until your license is active</li>
   </ul>
+  <form id="tf" onsubmit="sendLead(event)">
+    <p style="font-weight:600;margin-bottom:12px">Get in touch with Anthony</p>
+    <div class="fg">
+      <input name="name" placeholder="Full name" required autocomplete="name">
+      <input name="email" type="email" placeholder="Email" required autocomplete="email">
+      <input name="phone" type="tel" placeholder="Phone" required autocomplete="tel">
+      <input name="years_licensed" type="number" min="0" placeholder="Years licensed">
+      <input name="state" placeholder="State" autocomplete="address-level1">
+      <input name="city" placeholder="City" autocomplete="address-level2">
+      <input name="zip" placeholder="ZIP" inputmode="numeric" autocomplete="postal-code">
+      <button type="submit" class="cta" style="justify-content:center;border:none;cursor:pointer;font-family:inherit">Send</button>
+    </div>
+    <p id="tfmsg" class="small" style="margin-top:10px"></p>
+  </form>
   <div style="display:flex;gap:10px;flex-wrap:wrap">
     <a class="cta" href="https://www.axenportal.com/join/anthony-kessler" target="_blank" rel="noopener">Join Anthony's Team →</a>
     <a class="ghost" href="https://www.axenportal.com/why-axen/anthony-kessler" target="_blank" rel="noopener">Talk to Anthony first</a>
@@ -533,6 +554,12 @@ td.big{font-family:Sora;font-weight:700;text-align:right}
 </div>
 
 <script>
+async function sendLead(e){e.preventDefault();const f=e.target,m=document.getElementById('tfmsg'),b=f.querySelector('button');
+const d=Object.fromEntries(new FormData(f));d._subject='New AXEN team lead: '+d.name;d._template='table';
+b.disabled=true;b.textContent='Sending…';m.textContent='';
+try{const r=await fetch('https://formsubmit.co/ajax/info.thebuild@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+if(!r.ok)throw 0;f.reset();m.style.color='#9cc2ff';m.textContent="Thanks! Anthony will reach out soon.";b.textContent='Sent ✓'}
+catch(_){m.style.color='#ff9a9a';m.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Send'}}
 function openTeam(e){e&&e.preventDefault();document.getElementById('tm').classList.add('on')}
 function closeTeam(){document.getElementById('tm').classList.remove('on')}
 const slides=[...document.querySelectorAll('.slide')], track=document.getElementById('track'), N=slides.length;
