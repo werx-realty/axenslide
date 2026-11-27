@@ -625,15 +625,17 @@ td.big{font-family:Sora;font-weight:700;text-align:right}
 </div>
 
 <script>
+const SB='https://qvwwmowymctpezmumksr.supabase.co',SBK='sb_publishable_HnxlI7PjlljeQ3wHk09FcQ_6MANPOG3';
+function sbSave(kind,d){return fetch(SB+'/rest/v1/axen_slide_signups',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind,name:d.name||'',email:d.email||'',phone:d.phone||'',years_licensed:d.years_licensed||'',state:d.state||'',city:d.city||'',zip:d.zip||'',spouse:d.joining_with_spouse||''})}).catch(()=>{})}
 async function sendLead(e){e.preventDefault();const f=e.target,m=document.getElementById('tfmsg'),b=f.querySelector('button');
 const d=Object.fromEntries(new FormData(f));d._subject='New AXEN team lead: '+d.name;d._template='table';
-b.disabled=true;b.textContent='Sending…';m.textContent='';
+b.disabled=true;b.textContent='Sending…';m.textContent='';sbSave('Join Team',d);
 try{const r=await fetch('https://formsubmit.co/ajax/info.thebuild@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
 if(!r.ok)throw 0;f.reset();m.style.color='#9cc2ff';m.textContent="Thanks! Anthony will reach out soon.";b.textContent='Sent ✓'}
 catch(_){m.style.color='#ff9a9a';m.textContent='Something went wrong. Please try again.';b.disabled=false;b.textContent='Send'}}
 function openJoin(e){e&&e.preventDefault();document.getElementById('jm').classList.add('on')}
 function closeJoin(){document.getElementById('jm').classList.remove('on')}
-function sendJoin(e){e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));d._subject='New AXEN signup started: '+d.name;d._template='table';
+function sendJoin(e){e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f));d._subject='New AXEN signup started: '+d.name;d._template='table';sbSave('Join AXEN',d);
 fetch('https://formsubmit.co/ajax/info.thebuild@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).catch(()=>{});
 window.open('https://www.axenportal.com/join/anthony-kessler','_blank');f.querySelector('.go').textContent='Opening AXEN signup…'}
 function openTeam(e){e&&e.preventDefault();document.getElementById('tm').classList.add('on')}
